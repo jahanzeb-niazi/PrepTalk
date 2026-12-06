@@ -1,0 +1,224 @@
+{
+ "answer_scorer": "Random Forest",
+ "cv_classifier": "TF-IDF + Linear SVM",
+ "cv_and_jobs": [
+  {
+   "CV": "sample-cs-graduate",
+   "Closest dataset categories": "Information Technology or Engineering",
+   "Predicted top-3": "Engineering (22%), Information Technology (17%), Agriculture (8%)",
+   "Skills found": 30,
+   "Top recommended jobs": "Python Developer; Artificial Intelligence Engineer; Python Developer (looking for local candidate"
+  },
+  {
+   "CV": "sample-web-developer",
+   "Closest dataset categories": "Information Technology or Engineering",
+   "Predicted top-3": "Engineering (49%), Agriculture (7%), Digital Media (5%)",
+   "Skills found": 21,
+   "Top recommended jobs": "Senior Full-Stack Web Developer; Senior Fullstack Engineer; UI Developer (Full Time)"
+  },
+  {
+   "CV": "sample-business-graduate",
+   "Closest dataset categories": "Business Development, Sales, Digital Media or Public Relations",
+   "Predicted top-3": "Digital Media (23%), Consultant (11%), Agriculture (9%)",
+   "Skills found": 12,
+   "Top recommended jobs": "Sr. Analyst, SEO; Sales And Marketing Intern; Senior Analyst, Data Science"
+  }
+ ],
+ "interview_plan": [
+  {
+   "#": 1,
+   "Type": "intro",
+   "Topic": "Introduction",
+   "Question": "What attracted you to the Junior Python Developer role, and what do you think you would bring to the"
+  },
+  {
+   "#": 2,
+   "Type": "technical",
+   "Topic": "Software Testing",
+   "Question": "What is a test case and how do you write one?"
+  },
+  {
+   "#": 3,
+   "Type": "cv",
+   "Topic": "Your CV",
+   "Question": "Your CV mentions \"Built a text classification pipeline for customer support tickets using Python, sc"
+  },
+  {
+   "#": 4,
+   "Type": "technical",
+   "Topic": "Web Development",
+   "Question": "How does a RESTful API work, and what are its key characteristics?"
+  },
+  {
+   "#": 5,
+   "Type": "gap",
+   "Topic": "Kubernetes",
+   "Question": "How does Kubernetes relate to what you already know, and how quickly could you become productive wit"
+  },
+  {
+   "#": 6,
+   "Type": "situational",
+   "Topic": "Role scenario",
+   "Question": "This role involves the need to testing, Git. What experience or skills would you draw on?"
+  }
+ ],
+ "answer_scoring": [
+  {
+   "Question": "Explain how a hash table works.",
+   "Answer quality": "full",
+   "Score /10": "8.7",
+   "Scored by": "Random Forest",
+   "SBERT cosine": "0.78",
+   "Contradiction gate": "-"
+  },
+  {
+   "Question": "Explain how a hash table works.",
+   "Answer quality": "partial",
+   "Score /10": "7.0",
+   "Scored by": "Random Forest",
+   "SBERT cosine": "0.49",
+   "Contradiction gate": "-"
+  },
+  {
+   "Question": "Explain how a hash table works.",
+   "Answer quality": "wrong",
+   "Score /10": "4.0",
+   "Scored by": "Random Forest",
+   "SBERT cosine": "0.76",
+   "Contradiction gate": "capped"
+  },
+  {
+   "Question": "Explain how a hash table works.",
+   "Answer quality": "off-topic",
+   "Score /10": "0.3",
+   "Scored by": "Random Forest",
+   "SBERT cosine": "0.00",
+   "Contradiction gate": "-"
+  },
+  {
+   "Question": "Explain the difference between stack and heap memory.",
+   "Answer quality": "full",
+   "Score /10": "9.4",
+   "Scored by": "Random Forest",
+   "SBERT cosine": "0.83",
+   "Contradiction gate": "-"
+  },
+  {
+   "Question": "Explain the difference between stack and heap memory.",
+   "Answer quality": "partial",
+   "Score /10": "7.7",
+   "Scored by": "Random Forest",
+   "SBERT cosine": "0.82",
+   "Contradiction gate": "-"
+  },
+  {
+   "Question": "Explain the difference between stack and heap memory.",
+   "Answer quality": "wrong",
+   "Score /10": "8.9",
+   "Scored by": "Random Forest",
+   "SBERT cosine": "0.79",
+   "Contradiction gate": "-"
+  },
+  {
+   "Question": "Explain the difference between stack and heap memory.",
+   "Answer quality": "off-topic",
+   "Score /10": "0.0",
+   "Scored by": "Random Forest",
+   "SBERT cosine": "-0.01",
+   "Contradiction gate": "-"
+  },
+  {
+   "Question": "What is SQL injection, and how can it be prevented?",
+   "Answer quality": "full",
+   "Score /10": "9.2",
+   "Scored by": "Random Forest",
+   "SBERT cosine": "0.80",
+   "Contradiction gate": "-"
+  },
+  {
+   "Question": "What is SQL injection, and how can it be prevented?",
+   "Answer quality": "partial",
+   "Score /10": "6.7",
+   "Scored by": "Random Forest",
+   "SBERT cosine": "0.59",
+   "Contradiction gate": "-"
+  },
+  {
+   "Question": "What is SQL injection, and how can it be prevented?",
+   "Answer quality": "wrong",
+   "Score /10": "7.1",
+   "Scored by": "Random Forest",
+   "SBERT cosine": "0.59",
+   "Contradiction gate": "-"
+  },
+  {
+   "Question": "What is SQL injection, and how can it be prevented?",
+   "Answer quality": "off-topic",
+   "Score /10": "0.2",
+   "Scored by": "Random Forest",
+   "SBERT cosine": "0.00",
+   "Contradiction gate": "-"
+  },
+  {
+   "Question": "What is a load balancer, and why is it used in web applicati",
+   "Answer quality": "full",
+   "Score /10": "9.5",
+   "Scored by": "Random Forest",
+   "SBERT cosine": "0.88",
+   "Contradiction gate": "-"
+  },
+  {
+   "Question": "What is a load balancer, and why is it used in web applicati",
+   "Answer quality": "partial",
+   "Score /10": "6.5",
+   "Scored by": "Random Forest",
+   "SBERT cosine": "0.56",
+   "Contradiction gate": "-"
+  },
+  {
+   "Question": "What is a load balancer, and why is it used in web applicati",
+   "Answer quality": "wrong",
+   "Score /10": "4.0",
+   "Scored by": "Random Forest",
+   "SBERT cosine": "0.76",
+   "Contradiction gate": "capped"
+  },
+  {
+   "Question": "What is a load balancer, and why is it used in web applicati",
+   "Answer quality": "off-topic",
+   "Score /10": "0.2",
+   "Scored by": "Random Forest",
+   "SBERT cosine": "0.04",
+   "Contradiction gate": "-"
+  }
+ ],
+ "speech": {
+  "TTS engine": "cache",
+  "Audio seconds": "6.1",
+  "Whisper seconds (CPU)": "1.5",
+  "Transcript": "a process has its own memory space, while threads inside the same process share memory.",
+  "Word error rate": "0%"
+ },
+ "voice": [
+  {
+   "Answer": "fluent",
+   "Confidence /100": "86",
+   "Pace (wpm)": "191",
+   "Delay (s)": 0.0,
+   "Long pauses": 0,
+   "Fillers": 0,
+   "Clarity": "93%",
+   "First tip": "You spoke quickly (191 words/min). Slow down to about 130-150 so key points land."
+  },
+  {
+   "Answer": "hesitant (4 s delay, pauses, fillers)",
+   "Confidence /100": "58",
+   "Pace (wpm)": "78",
+   "Delay (s)": 4.3,
+   "Long pauses": 3,
+   "Fillers": 4,
+   "Clarity": "88%",
+   "First tip": "Your pace was slow (78 words/min). Aim for 120-150; prepare your opening sentence for common questions."
+  }
+ ]
+}

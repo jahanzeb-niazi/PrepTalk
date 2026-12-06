@@ -1,0 +1,264 @@
+{
+ "task": "answer + reference -> correct | incomplete | contradictory | off_topic (drives follow-up questions)",
+ "dataset": "SemEval-2013 Task 7: SciEntsBank + Beetle (HF nkazi, CC-BY-4.0)",
+ "n_train": 8910,
+ "train_label_distribution": {
+  "correct": 3673,
+  "incomplete": 2243,
+  "contradictory": 1548,
+  "off_topic": 1446
+ },
+ "features": [
+  "sbert_cosine",
+  "coverage_mean",
+  "coverage_min",
+  "precision_mean",
+  "precision_max",
+  "word_recall",
+  "word_precision",
+  "bigram_recall",
+  "char_cosine",
+  "log_answer_words",
+  "length_ratio",
+  "n_answer_sentences",
+  "nli_contradiction",
+  "nli_entailment",
+  "nli_contradiction_rev",
+  "nli_entailment_rev",
+  "nli_sent_contra_max",
+  "nli_sent_contra_mean",
+  "nli_sent_entail_mean",
+  "nli_match_contra_max"
+ ],
+ "candidates": [
+  {
+   "model": "Majority-class baseline",
+   "cv_grouped": {
+    "accuracy": 0.4122,
+    "macro_f1": 0.146
+   },
+   "test": {
+    "scientsbank test_ua": {
+     "accuracy": 0.4315,
+     "macro_f1": 0.1507
+    },
+    "scientsbank test_uq": {
+     "accuracy": 0.4106,
+     "macro_f1": 0.1456
+    },
+    "scientsbank test_ud": {
+     "accuracy": 0.4202,
+     "macro_f1": 0.1479
+    },
+    "beetle test_ua": {
+     "accuracy": 0.4009,
+     "macro_f1": 0.1431
+    },
+    "beetle test_uq": {
+     "accuracy": 0.42,
+     "macro_f1": 0.1479
+    }
+   }
+  },
+  {
+   "model": "Logistic Regression",
+   "cv_grouped": {
+    "accuracy": 0.5065,
+    "macro_f1": 0.4753
+   },
+   "test": {
+    "scientsbank test_ua": {
+     "accuracy": 0.4574,
+     "macro_f1": 0.4366
+    },
+    "scientsbank test_uq": {
+     "accuracy": 0.543,
+     "macro_f1": 0.5061
+    },
+    "scientsbank test_ud": {
+     "accuracy": 0.5002,
+     "macro_f1": 0.4538
+    },
+    "beetle test_ua": {
+     "accuracy": 0.5581,
+     "macro_f1": 0.4874
+    },
+    "beetle test_uq": {
+     "accuracy": 0.4603,
+     "macro_f1": 0.4222
+    }
+   }
+  },
+  {
+   "model": "Random Forest",
+   "cv_grouped": {
+    "accuracy": 0.5128,
+    "macro_f1": 0.4714
+   },
+   "test": {
+    "scientsbank test_ua": {
+     "accuracy": 0.5204,
+     "macro_f1": 0.4843
+    },
+    "scientsbank test_uq": {
+     "accuracy": 0.5416,
+     "macro_f1": 0.5028
+    },
+    "scientsbank test_ud": {
+     "accuracy": 0.5206,
+     "macro_f1": 0.4768
+    },
+    "beetle test_ua": {
+     "accuracy": 0.6264,
+     "macro_f1": 0.5674
+    },
+    "beetle test_uq": {
+     "accuracy": 0.4872,
+     "macro_f1": 0.4482
+    }
+   }
+  },
+  {
+   "model": "Gradient Boosting (HistGB)",
+   "cv_grouped": {
+    "accuracy": 0.4937,
+    "macro_f1": 0.458
+   },
+   "test": {
+    "scientsbank test_ua": {
+     "accuracy": 0.5111,
+     "macro_f1": 0.4736
+    },
+    "scientsbank test_uq": {
+     "accuracy": 0.5075,
+     "macro_f1": 0.4615
+    },
+    "scientsbank test_ud": {
+     "accuracy": 0.4939,
+     "macro_f1": 0.4544
+    },
+    "beetle test_ua": {
+     "accuracy": 0.631,
+     "macro_f1": 0.5906
+    },
+    "beetle test_uq": {
+     "accuracy": 0.4908,
+     "macro_f1": 0.4587
+    }
+   }
+  },
+  {
+   "model": "MLP neural network",
+   "cv_grouped": {
+    "accuracy": 0.5213,
+    "macro_f1": 0.4595
+   },
+   "test": {
+    "scientsbank test_ua": {
+     "accuracy": 0.5167,
+     "macro_f1": 0.453
+    },
+    "scientsbank test_uq": {
+     "accuracy": 0.5443,
+     "macro_f1": 0.4792
+    },
+    "scientsbank test_ud": {
+     "accuracy": 0.5057,
+     "macro_f1": 0.4259
+    },
+    "beetle test_ua": {
+     "accuracy": 0.5809,
+     "macro_f1": 0.5053
+    },
+    "beetle test_uq": {
+     "accuracy": 0.4518,
+     "macro_f1": 0.3729
+    }
+   }
+  }
+ ],
+ "selected_model": "Logistic Regression",
+ "synthetic_wrong_answer_ablation": {
+  "results": [
+   {
+    "setting": "SemEval only (used)",
+    "mean_test_macro_f1": 0.4612,
+    "good_mohler_flagged_contradictory": 0.156,
+    "synthetic_wrong_caught": 0.406
+   },
+   {
+    "setting": "+ synthetic wrong answers",
+    "mean_test_macro_f1": 0.4568,
+    "good_mohler_flagged_contradictory": 0.294,
+    "synthetic_wrong_caught": 0.568
+   },
+   {
+    "setting": "+ synthetic wrong answers + good Mohler answers",
+    "mean_test_macro_f1": 0.4556,
+    "good_mohler_flagged_contradictory": 0.227,
+    "synthetic_wrong_caught": 0.504
+   }
+  ],
+  "decision": "Not used: catches more synthetic errors but flags many more good answers as contradictory, and real-answer macro-F1 does not improve. The features (small NLI model) cannot separate many synthetic errors from correct answers."
+ },
+ "per_class_unseen_questions": {
+  "correct": {
+   "precision": 0.747,
+   "recall": 0.638,
+   "f1": 0.688,
+   "support": 301
+  },
+  "incomplete": {
+   "precision": 0.385,
+   "recall": 0.497,
+   "f1": 0.434,
+   "support": 175
+  },
+  "contradictory": {
+   "precision": 0.348,
+   "recall": 0.484,
+   "f1": 0.405,
+   "support": 64
+  },
+  "off_topic": {
+   "precision": 0.547,
+   "recall": 0.456,
+   "f1": 0.497,
+   "support": 193
+  }
+ },
+ "confusion_matrix_unseen_questions": {
+  "labels": [
+   "correct",
+   "incomplete",
+   "contradictory",
+   "off_topic"
+  ],
+  "matrix": [
+   [
+    192,
+    72,
+    13,
+    24
+   ],
+   [
+    39,
+    87,
+    15,
+    34
+   ],
+   [
+    4,
+    14,
+    31,
+    15
+   ],
+   [
+    22,
+    53,
+    30,
+    88
+   ]
+  ]
+ }
+}

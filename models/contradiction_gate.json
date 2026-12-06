@@ -1,0 +1,11 @@
+{
+ "settings": {
+  "p_type": 0.4,
+  "nli": 0.9,
+  "cap": 4.0,
+  "check_p_type": 0.3,
+  "check_nli": 0.4,
+  "check_uncertainty": 0.209
+ },
+ "source": "scripts/evaluate_wrong_answers.py"
+}

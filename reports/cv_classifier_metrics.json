@@ -1,0 +1,277 @@
+{
+ "task": "CV text -> job category (24 classes)",
+ "dataset": "Kaggle Resume Dataset (snehaanbhawal/resume-dataset)",
+ "n_total": 2481,
+ "n_train": 1984,
+ "n_test": 497,
+ "seed": 42,
+ "model_selection": "5-fold stratified CV on the training split, criterion macro-F1",
+ "candidates": [
+  {
+   "model": "Majority-class baseline",
+   "input": "text",
+   "cv_accuracy_mean": 0.0474,
+   "cv_macro_f1_mean": 0.0038,
+   "cv_macro_f1_std": 0.0001,
+   "test_accuracy": 0.0483,
+   "test_macro_f1": 0.0038
+  },
+  {
+   "model": "TF-IDF + Logistic Regression",
+   "input": "text",
+   "cv_accuracy_mean": 0.6512,
+   "cv_macro_f1_mean": 0.5894,
+   "cv_macro_f1_std": 0.025,
+   "test_accuracy": 0.674,
+   "test_macro_f1": 0.6256
+  },
+  {
+   "model": "TF-IDF + Linear SVM",
+   "input": "text",
+   "cv_accuracy_mean": 0.6673,
+   "cv_macro_f1_mean": 0.6179,
+   "cv_macro_f1_std": 0.016,
+   "test_accuracy": 0.6901,
+   "test_macro_f1": 0.6457
+  },
+  {
+   "model": "SBERT + Logistic Regression",
+   "input": "sbert",
+   "cv_accuracy_mean": 0.6497,
+   "cv_macro_f1_mean": 0.5982,
+   "cv_macro_f1_std": 0.0203,
+   "test_accuracy": 0.66,
+   "test_macro_f1": 0.6151
+  },
+  {
+   "model": "SBERT + MLP (neural network)",
+   "input": "sbert",
+   "cv_accuracy_mean": 0.5862,
+   "cv_macro_f1_mean": 0.524,
+   "cv_macro_f1_std": 0.0382,
+   "test_accuracy": 0.6237,
+   "test_macro_f1": 0.5723
+  }
+ ],
+ "selected_model": "TF-IDF + Linear SVM",
+ "test_metrics": {
+  "accuracy": 0.6901,
+  "macro_f1": 0.6457,
+  "weighted_f1": 0.6766,
+  "top3_accuracy": 0.9034
+ },
+ "per_class": {
+  "ACCOUNTANT": {
+   "precision": 0.633,
+   "recall": 0.792,
+   "f1": 0.704,
+   "support": 24
+  },
+  "ADVOCATE": {
+   "precision": 0.429,
+   "recall": 0.625,
+   "f1": 0.508,
+   "support": 24
+  },
+  "AGRICULTURE": {
+   "precision": 0.9,
+   "recall": 0.692,
+   "f1": 0.783,
+   "support": 13
+  },
+  "APPAREL": {
+   "precision": 0.571,
+   "recall": 0.211,
+   "f1": 0.308,
+   "support": 19
+  },
+  "ARTS": {
+   "precision": 0.588,
+   "recall": 0.476,
+   "f1": 0.526,
+   "support": 21
+  },
+  "AUTOMOBILE": {
+   "precision": 1.0,
+   "recall": 0.286,
+   "f1": 0.444,
+   "support": 7
+  },
+  "AVIATION": {
+   "precision": 0.864,
+   "recall": 0.826,
+   "f1": 0.844,
+   "support": 23
+  },
+  "BANKING": {
+   "precision": 0.8,
+   "recall": 0.696,
+   "f1": 0.744,
+   "support": 23
+  },
+  "BPO": {
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "support": 4
+  },
+  "BUSINESS-DEVELOPMENT": {
+   "precision": 0.55,
+   "recall": 0.917,
+   "f1": 0.688,
+   "support": 24
+  },
+  "CHEF": {
+   "precision": 0.818,
+   "recall": 0.75,
+   "f1": 0.783,
+   "support": 24
+  },
+  "CONSTRUCTION": {
+   "precision": 0.783,
+   "recall": 0.818,
+   "f1": 0.8,
+   "support": 22
+  },
+  "CONSULTANT": {
+   "precision": 0.6,
+   "recall": 0.261,
+   "f1": 0.364,
+   "support": 23
+  },
+  "DESIGNER": {
+   "precision": 0.833,
+   "recall": 0.952,
+   "f1": 0.889,
+   "support": 21
+  },
+  "DIGITAL-MEDIA": {
+   "precision": 0.833,
+   "recall": 0.526,
+   "f1": 0.645,
+   "support": 19
+  },
+  "ENGINEERING": {
+   "precision": 0.75,
+   "recall": 0.75,
+   "f1": 0.75,
+   "support": 24
+  },
+  "FINANCE": {
+   "precision": 0.85,
+   "recall": 0.708,
+   "f1": 0.773,
+   "support": 24
+  },
+  "FITNESS": {
+   "precision": 0.741,
+   "recall": 0.833,
+   "f1": 0.784,
+   "support": 24
+  },
+  "HEALTHCARE": {
+   "precision": 0.667,
+   "recall": 0.609,
+   "f1": 0.636,
+   "support": 23
+  },
+  "HR": {
+   "precision": 0.741,
+   "recall": 0.909,
+   "f1": 0.816,
+   "support": 22
+  },
+  "INFORMATION-TECHNOLOGY": {
+   "precision": 0.727,
+   "recall": 1.0,
+   "f1": 0.842,
+   "support": 24
+  },
+  "PUBLIC-RELATIONS": {
+   "precision": 0.68,
+   "recall": 0.773,
+   "f1": 0.723,
+   "support": 22
+  },
+  "SALES": {
+   "precision": 0.44,
+   "recall": 0.478,
+   "f1": 0.458,
+   "support": 23
+  },
+  "TEACHER": {
+   "precision": 0.667,
+   "recall": 0.7,
+   "f1": 0.683,
+   "support": 20
+  }
+ },
+ "top_confusions": [
+  {
+   "count": 6,
+   "true": "FINANCE",
+   "predicted": "ACCOUNTANT"
+  },
+  {
+   "count": 5,
+   "true": "SALES",
+   "predicted": "BUSINESS-DEVELOPMENT"
+  },
+  {
+   "count": 5,
+   "true": "CONSULTANT",
+   "predicted": "BUSINESS-DEVELOPMENT"
+  },
+  {
+   "count": 5,
+   "true": "ARTS",
+   "predicted": "TEACHER"
+  },
+  {
+   "count": 3,
+   "true": "ENGINEERING",
+   "predicted": "INFORMATION-TECHNOLOGY"
+  },
+  {
+   "count": 3,
+   "true": "CONSULTANT",
+   "predicted": "ACCOUNTANT"
+  },
+  {
+   "count": 3,
+   "true": "AUTOMOBILE",
+   "predicted": "ADVOCATE"
+  },
+  {
+   "count": 3,
+   "true": "APPAREL",
+   "predicted": "SALES"
+  }
+ ],
+ "class_distribution": {
+  "INFORMATION-TECHNOLOGY": 120,
+  "BUSINESS-DEVELOPMENT": 119,
+  "ADVOCATE": 118,
+  "CHEF": 118,
+  "ENGINEERING": 118,
+  "ACCOUNTANT": 118,
+  "FITNESS": 117,
+  "FINANCE": 117,
+  "SALES": 116,
+  "AVIATION": 116,
+  "HEALTHCARE": 115,
+  "CONSULTANT": 115,
+  "BANKING": 115,
+  "CONSTRUCTION": 112,
+  "PUBLIC-RELATIONS": 111,
+  "HR": 110,
+  "DESIGNER": 107,
+  "ARTS": 103,
+  "TEACHER": 102,
+  "APPAREL": 97,
+  "DIGITAL-MEDIA": 96,
+  "AGRICULTURE": 63,
+  "AUTOMOBILE": 36,
+  "BPO": 22
+ }
+}

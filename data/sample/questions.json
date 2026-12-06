@@ -1,0 +1,338 @@
+[
+ {
+  "question": "What is the difference between an array and a linked list?",
+  "answer": "An array stores elements in contiguous memory and gives constant time access by index, but inserting or deleting in the middle requires shifting elements and its size is usually fixed. A linked list stores nodes that each point to the next node, so insertion and deletion are constant time once you have the node, but access by position is linear and each node uses extra memory for the pointer.",
+  "category": "Data Structures",
+  "difficulty": "Easy"
+ },
+ {
+  "question": "Explain how a stack differs from a queue.",
+  "answer": "A stack is last in first out: elements are pushed and popped from the same end, as in function call stacks or undo. A queue is first in first out: elements are added at the rear and removed from the front, as in task scheduling or breadth first search.",
+  "category": "Data Structures",
+  "difficulty": "Easy"
+ },
+ {
+  "question": "How does a hash table work and how are collisions handled?",
+  "answer": "A hash table maps keys to array indexes using a hash function, giving average constant time insert, lookup and delete. Collisions, where two keys hash to the same bucket, are handled by chaining, which stores a list in each bucket, or open addressing, which probes for another free slot. A good hash function and resizing when the load factor grows keep operations fast.",
+  "category": "Data Structures",
+  "difficulty": "Medium"
+ },
+ {
+  "question": "What is a binary search tree and what are its time complexities?",
+  "answer": "A binary search tree is a binary tree where every node's left subtree holds smaller keys and its right subtree holds larger keys. Search, insert and delete take time proportional to the height, which is logarithmic when the tree is balanced and linear in the worst case when it degenerates into a list. Self-balancing trees such as AVL or red-black trees guarantee logarithmic height.",
+  "category": "Data Structures",
+  "difficulty": "Medium"
+ },
+ {
+  "question": "What is Big O notation and why does it matter?",
+  "answer": "Big O notation describes how the running time or memory use of an algorithm grows as the input size grows, ignoring constants and lower order terms. It lets us compare algorithms independently of hardware and predict scalability, for example linear search is O(n) while binary search is O(log n).",
+  "category": "Algorithms",
+  "difficulty": "Easy"
+ },
+ {
+  "question": "Explain how binary search works and when it can be used.",
+  "answer": "Binary search finds a target in a sorted collection by repeatedly comparing the target with the middle element and discarding the half that cannot contain it. It runs in logarithmic time and requires the data to be sorted and support random access.",
+  "category": "Algorithms",
+  "difficulty": "Medium"
+ },
+ {
+  "question": "Compare quicksort and merge sort.",
+  "answer": "Both are divide and conquer sorting algorithms with average time O(n log n). Quicksort partitions around a pivot and sorts in place, is usually faster in practice, but has a quadratic worst case and is not stable. Merge sort splits the array, sorts halves and merges them, always runs in O(n log n), is stable, but needs linear extra memory.",
+  "category": "Algorithms",
+  "difficulty": "Medium"
+ },
+ {
+  "question": "What is dynamic programming? Give an example.",
+  "answer": "Dynamic programming solves problems by breaking them into overlapping subproblems, solving each once and storing the result, using memoization top down or tabulation bottom up. It applies when a problem has optimal substructure. Examples include Fibonacci numbers, the knapsack problem and longest common subsequence.",
+  "category": "Algorithms",
+  "difficulty": "Hard"
+ },
+ {
+  "question": "What is the difference between breadth first search and depth first search?",
+  "answer": "Breadth first search explores a graph level by level using a queue and finds the shortest path in unweighted graphs. Depth first search goes as deep as possible along a branch before backtracking, using a stack or recursion, and is useful for cycle detection and topological sorting. Both run in time proportional to vertices plus edges.",
+  "category": "Algorithms",
+  "difficulty": "Medium"
+ },
+ {
+  "question": "What are the four pillars of object oriented programming?",
+  "answer": "Encapsulation bundles data and methods and hides internal state. Abstraction exposes only essential behaviour and hides complexity. Inheritance lets a class reuse and extend another class. Polymorphism lets the same interface behave differently for different types, through method overriding or overloading.",
+  "category": "OOP",
+  "difficulty": "Easy"
+ },
+ {
+  "question": "What is the difference between an abstract class and an interface?",
+  "answer": "An abstract class can hold state and both implemented and abstract methods, and a class can extend only one. An interface defines a contract of methods without state and a class can implement many interfaces. Use an abstract class for shared code among closely related classes and an interface to define a capability across unrelated classes.",
+  "category": "OOP",
+  "difficulty": "Medium"
+ },
+ {
+  "question": "Explain method overloading versus method overriding.",
+  "answer": "Overloading means several methods in the same class share a name but differ in parameters, and it is resolved at compile time. Overriding means a subclass provides its own implementation of a method defined in its parent with the same signature, and it is resolved at runtime, enabling polymorphism.",
+  "category": "OOP",
+  "difficulty": "Medium"
+ },
+ {
+  "question": "What are the SOLID principles?",
+  "answer": "SOLID is five design principles: single responsibility, a class has one reason to change; open closed, open for extension but closed for modification; Liskov substitution, subtypes must be usable in place of their base types; interface segregation, prefer small specific interfaces; and dependency inversion, depend on abstractions rather than concrete classes. They make code easier to maintain and test.",
+  "category": "OOP",
+  "difficulty": "Hard"
+ },
+ {
+  "question": "What is the difference between a primary key and a foreign key?",
+  "answer": "A primary key uniquely identifies each row in a table and cannot be null. A foreign key is a column in one table that refers to the primary key of another table, enforcing referential integrity between related tables.",
+  "category": "Databases",
+  "difficulty": "Easy"
+ },
+ {
+  "question": "What is database normalization?",
+  "answer": "Normalization organises tables to reduce redundancy and avoid update, insert and delete anomalies by splitting data into related tables. First normal form requires atomic values, second removes partial dependencies on a composite key, and third removes transitive dependencies. Over-normalising can hurt read performance, so denormalisation is sometimes used.",
+  "category": "Databases",
+  "difficulty": "Medium"
+ },
+ {
+  "question": "Explain the ACID properties of a transaction.",
+  "answer": "Atomicity means a transaction is all or nothing. Consistency means it moves the database from one valid state to another. Isolation means concurrent transactions do not interfere with each other. Durability means committed changes survive crashes.",
+  "category": "Databases",
+  "difficulty": "Medium"
+ },
+ {
+  "question": "What is an index and what are its trade-offs?",
+  "answer": "An index is a data structure, usually a B-tree, that lets the database find rows quickly without scanning the whole table. It speeds up reads and joins on the indexed columns but uses extra storage and slows down inserts, updates and deletes because the index must be maintained.",
+  "category": "Databases",
+  "difficulty": "Medium"
+ },
+ {
+  "question": "What is the difference between SQL and NoSQL databases?",
+  "answer": "SQL databases are relational, use fixed schemas and tables, support joins and ACID transactions, and typically scale vertically. NoSQL databases use flexible models such as documents, key-value, column or graph, scale horizontally and often trade strict consistency for availability. Choose based on data structure and consistency needs.",
+  "category": "Databases",
+  "difficulty": "Easy"
+ },
+ {
+  "question": "Explain the different types of SQL joins.",
+  "answer": "An inner join returns rows with matches in both tables. A left join returns all rows from the left table and matching rows from the right, with nulls where there is no match. A right join is the reverse. A full outer join returns all rows from both tables. A cross join returns the Cartesian product.",
+  "category": "Databases",
+  "difficulty": "Medium"
+ },
+ {
+  "question": "What is the difference between a process and a thread?",
+  "answer": "A process is an independent program in execution with its own memory space. A thread is a lightweight unit of execution inside a process that shares the process's memory and resources with other threads. Threads are cheaper to create and switch but need synchronisation to avoid race conditions.",
+  "category": "Operating Systems",
+  "difficulty": "Easy"
+ },
+ {
+  "question": "What is a deadlock and how can it be prevented?",
+  "answer": "A deadlock occurs when processes wait forever for resources held by each other. It needs four conditions: mutual exclusion, hold and wait, no preemption and circular wait. It can be prevented by breaking one condition, for example acquiring locks in a fixed order, using timeouts, or avoided with algorithms like the banker's algorithm.",
+  "category": "Operating Systems",
+  "difficulty": "Medium"
+ },
+ {
+  "question": "What is virtual memory?",
+  "answer": "Virtual memory gives each process the illusion of a large private address space by mapping virtual addresses to physical memory using paging. Pages not in RAM are kept on disk and loaded on a page fault. It allows programs larger than physical memory and isolates processes, but heavy paging causes thrashing.",
+  "category": "Operating Systems",
+  "difficulty": "Medium"
+ },
+ {
+  "question": "What is the difference between TCP and UDP?",
+  "answer": "TCP is connection oriented and reliable: it uses a handshake, acknowledgements, ordering, and flow and congestion control, so it suits web pages and file transfer. UDP is connectionless and has no delivery guarantee, but it is faster with low overhead, so it suits streaming, gaming and DNS.",
+  "category": "Networking",
+  "difficulty": "Easy"
+ },
+ {
+  "question": "What happens when you type a URL into a browser and press Enter?",
+  "answer": "The browser resolves the domain to an IP address using DNS, opens a TCP connection and performs a TLS handshake for HTTPS, then sends an HTTP request. The server processes it and returns a response. The browser parses the HTML, fetches CSS, JavaScript and images, builds the DOM and renders the page.",
+  "category": "Networking",
+  "difficulty": "Medium"
+ },
+ {
+  "question": "What is the difference between HTTP and HTTPS?",
+  "answer": "HTTPS is HTTP over TLS. It encrypts data in transit, verifies the server's identity with a certificate and protects integrity, preventing eavesdropping and tampering. HTTP sends data in plain text.",
+  "category": "Networking",
+  "difficulty": "Easy"
+ },
+ {
+  "question": "What is a REST API?",
+  "answer": "REST is an architectural style where resources are identified by URLs and manipulated with standard HTTP methods such as GET, POST, PUT and DELETE. It is stateless, so each request carries all the information needed, and usually exchanges JSON. Responses use HTTP status codes.",
+  "category": "Web Development",
+  "difficulty": "Easy"
+ },
+ {
+  "question": "What is the difference between authentication and authorization?",
+  "answer": "Authentication verifies who a user is, for example with a password, token or biometrics. Authorization decides what an authenticated user is allowed to do, for example with roles and permissions. Authentication comes first.",
+  "category": "Web Development",
+  "difficulty": "Medium"
+ },
+ {
+  "question": "What is the virtual DOM in React and why is it useful?",
+  "answer": "The virtual DOM is an in-memory representation of the UI. When state changes, React builds a new virtual tree, compares it with the previous one, and applies only the minimal changes to the real DOM. This reconciliation avoids expensive direct DOM updates and lets developers write declarative code.",
+  "category": "Web Development",
+  "difficulty": "Medium"
+ },
+ {
+  "question": "Explain the difference between synchronous and asynchronous programming in JavaScript.",
+  "answer": "Synchronous code runs line by line and blocks until each operation finishes. Asynchronous code starts an operation such as a network request and continues, handling the result later through callbacks, promises or async and await. JavaScript uses an event loop to run asynchronous callbacks without blocking the single main thread.",
+  "category": "Web Development",
+  "difficulty": "Medium"
+ },
+ {
+  "question": "What is CORS and why does it exist?",
+  "answer": "Cross-origin resource sharing is a browser mechanism that relaxes the same-origin policy. The server sends headers such as Access-Control-Allow-Origin to say which origins may read its responses, and the browser sends a preflight OPTIONS request for non-simple requests. It exists to stop malicious sites from reading data from other sites using the user's credentials.",
+  "category": "Web Development",
+  "difficulty": "Hard"
+ },
+ {
+  "question": "What is the difference between a list and a tuple in Python?",
+  "answer": "A list is mutable, so elements can be added, removed or changed, and is written with square brackets. A tuple is immutable, written with parentheses, is slightly faster and can be used as a dictionary key. Use tuples for fixed collections.",
+  "category": "Python",
+  "difficulty": "Easy"
+ },
+ {
+  "question": "What are decorators in Python?",
+  "answer": "A decorator is a function that takes another function and returns a new function that adds behaviour before or after the original without changing its code. It is applied with the at symbol and is used for logging, timing, caching and access control.",
+  "category": "Python",
+  "difficulty": "Medium"
+ },
+ {
+  "question": "What is the Global Interpreter Lock?",
+  "answer": "The GIL is a mutex in CPython that allows only one thread to execute Python bytecode at a time. It simplifies memory management but means threads do not speed up CPU-bound work, so multiprocessing is used instead. Threads still help for I/O-bound tasks.",
+  "category": "Python",
+  "difficulty": "Medium"
+ },
+ {
+  "question": "Explain generators and the yield keyword.",
+  "answer": "A generator is a function that uses yield to produce values one at a time, pausing its state between calls. It is lazy, so it uses little memory and suits large or infinite sequences.",
+  "category": "Python",
+  "difficulty": "Medium"
+ },
+ {
+  "question": "What is the difference between supervised and unsupervised learning?",
+  "answer": "Supervised learning trains on labelled data to predict an output, as in classification and regression. Unsupervised learning finds structure in unlabelled data, as in clustering and dimensionality reduction.",
+  "category": "Machine Learning",
+  "difficulty": "Easy"
+ },
+ {
+  "question": "What is overfitting and how do you prevent it?",
+  "answer": "Overfitting is when a model learns noise in the training data and performs well on training data but poorly on unseen data. It is prevented with more data, simpler models, regularization, dropout, early stopping, cross-validation and data augmentation.",
+  "category": "Machine Learning",
+  "difficulty": "Medium"
+ },
+ {
+  "question": "Explain the bias-variance trade-off.",
+  "answer": "Bias is error from overly simple assumptions, causing underfitting. Variance is error from sensitivity to the training data, causing overfitting. Increasing model complexity lowers bias but raises variance, so the goal is the balance that minimises total error on unseen data.",
+  "category": "Machine Learning",
+  "difficulty": "Medium"
+ },
+ {
+  "question": "What are precision and recall, and when would you prefer one over the other?",
+  "answer": "Precision is the fraction of predicted positives that are correct. Recall is the fraction of actual positives that are found. Prefer precision when false positives are costly, such as spam filtering, and recall when false negatives are costly, such as disease screening. The F1 score is their harmonic mean.",
+  "category": "Machine Learning",
+  "difficulty": "Medium"
+ },
+ {
+  "question": "How does a transformer model work at a high level?",
+  "answer": "A transformer processes a sequence in parallel using self-attention, which lets each token weigh every other token to build contextual representations. It stacks layers of multi-head attention and feed-forward networks with residual connections and normalisation, and uses positional encodings because it has no recurrence. Encoders suit understanding tasks and decoders generate text token by token.",
+  "category": "Machine Learning",
+  "difficulty": "Hard"
+ },
+ {
+  "question": "What is cross-validation and why is it used?",
+  "answer": "Cross-validation splits data into k folds, trains on k minus one folds and validates on the remaining fold, rotating so every fold is used for validation once. Averaging the scores gives a more reliable estimate of generalisation than a single split and helps with model selection and tuning.",
+  "category": "Machine Learning",
+  "difficulty": "Medium"
+ },
+ {
+  "question": "What is retrieval augmented generation?",
+  "answer": "Retrieval augmented generation combines a language model with a search step. Documents are split into chunks and embedded into a vector store; at query time the most similar chunks are retrieved and added to the prompt so the model answers using that context. It reduces hallucination and lets the model use private or up-to-date knowledge without retraining.",
+  "category": "Machine Learning",
+  "difficulty": "Hard"
+ },
+ {
+  "question": "What is version control and why is Git useful?",
+  "answer": "Version control records changes to code over time so teams can collaborate, review history and roll back mistakes. Git is distributed, so every developer has the full history, and it supports branching and merging so features can be developed in isolation and combined through pull requests.",
+  "category": "Software Engineering",
+  "difficulty": "Easy"
+ },
+ {
+  "question": "What is the difference between unit, integration and end-to-end tests?",
+  "answer": "Unit tests check a single function or class in isolation and are fast. Integration tests check that several components work together, such as code with a database. End-to-end tests exercise the whole system as a user would. A healthy suite has many unit tests, fewer integration tests and a few end-to-end tests.",
+  "category": "Software Engineering",
+  "difficulty": "Medium"
+ },
+ {
+  "question": "Explain Agile and Scrum.",
+  "answer": "Agile is an iterative approach that delivers working software in small increments and adapts to feedback. Scrum is an Agile framework with fixed-length sprints, roles of product owner, scrum master and development team, and ceremonies such as sprint planning, daily stand-up, review and retrospective.",
+  "category": "Software Engineering",
+  "difficulty": "Medium"
+ },
+ {
+  "question": "What is CI/CD?",
+  "answer": "Continuous integration means developers merge code frequently and every change is automatically built and tested. Continuous delivery or deployment automatically releases changes that pass to staging or production. Together they catch bugs early and make releases fast and repeatable.",
+  "category": "Software Engineering",
+  "difficulty": "Medium"
+ },
+ {
+  "question": "What is the difference between horizontal and vertical scaling?",
+  "answer": "Vertical scaling adds more CPU or memory to a single machine; it is simple but limited and creates a single point of failure. Horizontal scaling adds more machines behind a load balancer; it scales further and improves availability but requires handling distributed state and consistency.",
+  "category": "System Design",
+  "difficulty": "Medium"
+ },
+ {
+  "question": "What is caching and where would you use it?",
+  "answer": "Caching stores the results of expensive operations in fast storage such as memory or Redis so later requests are served quickly. It is used for database query results, API responses, sessions and static assets via a CDN. The challenges are cache invalidation, expiry and stale data.",
+  "category": "System Design",
+  "difficulty": "Medium"
+ },
+ {
+  "question": "How would you design a URL shortener?",
+  "answer": "Generate a unique short key for each long URL, for example by base62 encoding an auto-increment ID or a hash, and store the mapping in a database. A redirect service looks up the key and returns an HTTP redirect. Because reads dominate, add a cache and replicas, use a load balancer and shard the database for scale. Consider collisions, expiry, analytics and rate limiting.",
+  "category": "System Design",
+  "difficulty": "Hard"
+ },
+ {
+  "question": "What is the difference between monolithic and microservices architecture?",
+  "answer": "A monolith is a single deployable application that is simple to develop and deploy at first but becomes hard to scale and change as it grows. Microservices split the system into small independently deployable services that communicate over APIs, allowing independent scaling and teams, at the cost of network complexity, distributed data and harder debugging.",
+  "category": "System Design",
+  "difficulty": "Hard"
+ },
+ {
+  "question": "What is Docker and how is a container different from a virtual machine?",
+  "answer": "Docker packages an application with its dependencies into a container that runs the same everywhere. Containers share the host operating system kernel, so they are lightweight and start in seconds, while a virtual machine includes a full guest operating system on a hypervisor, giving stronger isolation but using more resources.",
+  "category": "DevOps",
+  "difficulty": "Medium"
+ },
+ {
+  "question": "What is Kubernetes used for?",
+  "answer": "Kubernetes orchestrates containers across a cluster. It schedules pods on nodes, restarts failed containers, scales replicas up and down, performs rolling updates, and provides service discovery and load balancing.",
+  "category": "DevOps",
+  "difficulty": "Hard"
+ },
+ {
+  "question": "How do you handle missing values in a dataset?",
+  "answer": "First understand why data is missing. Then either drop rows or columns with too many missing values, or impute using the mean, median, mode, forward fill or a model-based method. You can also add an indicator flag. The choice depends on the amount and pattern of missingness.",
+  "category": "Data Analysis",
+  "difficulty": "Easy"
+ },
+ {
+  "question": "What is the difference between WHERE and HAVING in SQL?",
+  "answer": "WHERE filters individual rows before grouping and cannot use aggregate functions. HAVING filters groups after GROUP BY and can use aggregates such as COUNT or SUM.",
+  "category": "Data Analysis",
+  "difficulty": "Medium"
+ },
+ {
+  "question": "What is a p-value?",
+  "answer": "A p-value is the probability of seeing results at least as extreme as those observed if the null hypothesis were true. A small p-value, commonly below 0.05, suggests the data is unlikely under the null hypothesis, so we reject it. It does not measure the size or importance of an effect.",
+  "category": "Data Analysis",
+  "difficulty": "Medium"
+ },
+ {
+  "question": "What is SQL injection and how do you prevent it?",
+  "answer": "SQL injection happens when user input is concatenated into a query so an attacker can change its logic and read or modify data. Prevent it with parameterised queries or prepared statements, ORM usage, input validation and least-privilege database accounts.",
+  "category": "Security",
+  "difficulty": "Medium"
+ },
+ {
+  "question": "What is the difference between hashing and encryption?",
+  "answer": "Hashing is a one-way function that produces a fixed-size digest and cannot be reversed; it is used for password storage with a salt and for integrity checks. Encryption is two-way: data can be decrypted with a key, and it is used to keep data confidential.",
+  "category": "Security",
+  "difficulty": "Medium"
+ }
+]

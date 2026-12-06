@@ -1,0 +1,105 @@
+{
+ "task": "job title + description -> entry | associate | senior",
+ "dataset": "Kaggle LinkedIn Job Postings (arshkon), postings.csv",
+ "label_mapping": {
+  "Internship": "entry",
+  "Entry level": "entry",
+  "Associate": "associate",
+  "Mid-Senior level": "senior",
+  "Director": "senior",
+  "Executive": "senior"
+ },
+ "n_total": 80347,
+ "n_train": 64277,
+ "n_test": 16070,
+ "class_distribution": {
+  "senior": 40300,
+  "entry": 31332,
+  "associate": 8715
+ },
+ "model_selection": "3-fold stratified CV on a 30k sample of the training split, macro-F1",
+ "candidates": [
+  {
+   "model": "Majority-class baseline",
+   "cv_accuracy": 0.5031,
+   "cv_macro_f1": 0.2231,
+   "test_accuracy": 0.5016,
+   "test_macro_f1": 0.2227,
+   "entry_vs_senior_auc": 0.5
+  },
+  {
+   "model": "Keyword rules (v1, untrained)",
+   "cv_accuracy": 0.3674,
+   "cv_macro_f1": 0.3196,
+   "test_accuracy": 0.3665,
+   "test_macro_f1": 0.3194,
+   "entry_vs_senior_auc": 0.7431
+  },
+  {
+   "model": "TF-IDF + Logistic Regression",
+   "cv_accuracy": 0.7672,
+   "cv_macro_f1": 0.6861,
+   "test_accuracy": 0.7848,
+   "test_macro_f1": 0.7153,
+   "entry_vs_senior_auc": 0.9352
+  },
+  {
+   "model": "TF-IDF + Linear SVM",
+   "cv_accuracy": 0.7718,
+   "cv_macro_f1": 0.6526,
+   "test_accuracy": 0.7937,
+   "test_macro_f1": 0.6937,
+   "entry_vs_senior_auc": 0.933
+  },
+  {
+   "model": "TF-IDF + Complement Naive Bayes",
+   "cv_accuracy": 0.6977,
+   "cv_macro_f1": 0.5835,
+   "test_accuracy": 0.6966,
+   "test_macro_f1": 0.5936,
+   "entry_vs_senior_auc": 0.8426
+  }
+ ],
+ "selected_model": "TF-IDF + Logistic Regression",
+ "per_class": {
+  "entry": {
+   "precision": 0.812,
+   "recall": 0.817,
+   "f1": 0.815
+  },
+  "associate": {
+   "precision": 0.474,
+   "recall": 0.538,
+   "f1": 0.504
+  },
+  "senior": {
+   "precision": 0.842,
+   "recall": 0.813,
+   "f1": 0.827
+  }
+ },
+ "confusion_matrix": {
+  "labels": [
+   "entry",
+   "associate",
+   "senior"
+  ],
+  "matrix": [
+   [
+    5120,
+    421,
+    726
+   ],
+   [
+    297,
+    938,
+    508
+   ],
+   [
+    887,
+    619,
+    6554
+   ]
+  ]
+ }
+}

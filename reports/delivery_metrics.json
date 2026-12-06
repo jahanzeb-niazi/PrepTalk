@@ -1,0 +1,223 @@
+{
+ "task": "acoustic features -> expert fluency and prosody scores (0-10)",
+ "dataset": "speechocean762 (HF mispeech/speechocean762, Apache-2.0)",
+ "n_train": 2500,
+ "n_test": 2500,
+ "features": [
+  "speech_ratio",
+  "pause_rate",
+  "pause_mean_s",
+  "pause_max_s",
+  "syllable_rate",
+  "articulation_rate",
+  "pitch_range_st",
+  "pitch_std_st",
+  "voiced_ratio",
+  "intensity_std_db",
+  "intensity_range_db",
+  "rhythm_npvi"
+ ],
+ "feature_set_comparison": {
+  "all 16 features (incl. duration)": {
+   "test_pearson_fluency": 0.6885,
+   "top_features": [
+    [
+     "duration_s",
+     0.636
+    ],
+    [
+     "syllable_rate",
+     0.049
+    ],
+    [
+     "speech_span_s",
+     0.043
+    ]
+   ]
+  },
+  "12 length-independent features": {
+   "test_pearson_fluency": 0.5983,
+   "top_features": [
+    [
+     "pause_max_s",
+     0.367
+    ],
+    [
+     "syllable_rate",
+     0.148
+    ],
+    [
+     "voiced_ratio",
+     0.076
+    ]
+   ]
+  }
+ },
+ "note": "Length-dependent features were excluded: with them the model relied mostly on clip duration (a dataset shortcut) and ranked a hesitant spoken answer above a fluent one; without them the order is correct at a small cost in test correlation.",
+ "targets": {
+  "fluency": {
+   "candidates": [
+    {
+     "model": "Mean baseline",
+     "cv": {
+      "pearson": -0.0774,
+      "rmse": 1.5576,
+      "within_1": 0.4768
+     },
+     "test": {
+      "pearson": 0.0,
+      "rmse": 1.4293,
+      "within_1": 0.5096
+     }
+    },
+    {
+     "model": "Ridge regression",
+     "cv": {
+      "pearson": 0.5773,
+      "rmse": 1.2719,
+      "within_1": 0.6116
+     },
+     "test": {
+      "pearson": 0.5659,
+      "rmse": 1.1757,
+      "within_1": 0.66
+     }
+    },
+    {
+     "model": "Random Forest",
+     "cv": {
+      "pearson": 0.6207,
+      "rmse": 1.2202,
+      "within_1": 0.63
+     },
+     "test": {
+      "pearson": 0.5977,
+      "rmse": 1.143,
+      "within_1": 0.6692
+     }
+    },
+    {
+     "model": "Gradient Boosting (HistGB)",
+     "cv": {
+      "pearson": 0.6175,
+      "rmse": 1.2275,
+      "within_1": 0.6296
+     },
+     "test": {
+      "pearson": 0.5984,
+      "rmse": 1.146,
+      "within_1": 0.6756
+     }
+    },
+    {
+     "model": "MLP neural network",
+     "cv": {
+      "pearson": 0.6195,
+      "rmse": 1.2257,
+      "within_1": 0.6424
+     },
+     "test": {
+      "pearson": 0.584,
+      "rmse": 1.1621,
+      "within_1": 0.6804
+     }
+    }
+   ],
+   "selected_model": "Random Forest",
+   "label_distribution": {
+    "1.0": 6,
+    "2.0": 4,
+    "3.0": 23,
+    "4.0": 84,
+    "5.0": 153,
+    "6.0": 168,
+    "7.0": 416,
+    "8.0": 776,
+    "9.0": 691,
+    "10.0": 179
+   }
+  },
+  "prosodic": {
+   "candidates": [
+    {
+     "model": "Mean baseline",
+     "cv": {
+      "pearson": -0.0785,
+      "rmse": 1.5051,
+      "within_1": 0.5396
+     },
+     "test": {
+      "pearson": 0.0,
+      "rmse": 1.4354,
+      "within_1": 0.5524
+     }
+    },
+    {
+     "model": "Ridge regression",
+     "cv": {
+      "pearson": 0.5588,
+      "rmse": 1.2481,
+      "within_1": 0.6108
+     },
+     "test": {
+      "pearson": 0.5405,
+      "rmse": 1.2069,
+      "within_1": 0.644
+     }
+    },
+    {
+     "model": "Random Forest",
+     "cv": {
+      "pearson": 0.6058,
+      "rmse": 1.1965,
+      "within_1": 0.642
+     },
+     "test": {
+      "pearson": 0.5712,
+      "rmse": 1.1776,
+      "within_1": 0.654
+     }
+    },
+    {
+     "model": "Gradient Boosting (HistGB)",
+     "cv": {
+      "pearson": 0.6118,
+      "rmse": 1.1932,
+      "within_1": 0.6408
+     },
+     "test": {
+      "pearson": 0.5752,
+      "rmse": 1.1762,
+      "within_1": 0.6676
+     }
+    },
+    {
+     "model": "MLP neural network",
+     "cv": {
+      "pearson": 0.6,
+      "rmse": 1.2087,
+      "within_1": 0.642
+     },
+     "test": {
+      "pearson": 0.5618,
+      "rmse": 1.1932,
+      "within_1": 0.6664
+     }
+    }
+   ],
+   "selected_model": "Gradient Boosting (HistGB)",
+   "label_distribution": {
+    "1.0": 5,
+    "2.0": 5,
+    "3.0": 35,
+    "4.0": 93,
+    "5.0": 150,
+    "6.0": 271,
+    "7.0": 490,
+    "8.0": 859,
+    "9.0": 534,
+    "10.0": 58
+   }
+  }
+ }
+}

@@ -1,0 +1,228 @@
+<!doctype html>
+<!--
+  PrepTalk hands-free interview turn (a Streamlit custom component, plain JavaScript, no build step).
+
+  For each turn the Python side sends: the question text and its audio, a short acknowledgement clip, and
+  voice-activity settings. This component then:
+    1. plays the question,
+    2. starts recording automatically when the question ends,
+    3. stops when the candidate has been silent for `silence_ms` after speaking (or after `max_ms`),
+    4. immediately plays the acknowledgement ("Thank you.") so there is no dead air while the server works,
+    5. returns {turn_id, audio_b64, mime, ...} to Python, which sends the next turn.
+  The microphone stream stays open between turns, so permission is asked only once.
+  Optional: live browser transcription (Web Speech API, Chrome/Edge) is returned too, to save server time.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  :root { --blue:#2a78d6; --ink:#0b0b0b; --muted:#52514e; --line:rgba(128,128,128,.3); }
+  body { font-family: "Source Sans Pro", system-ui, sans-serif; margin:0; color:var(--ink); background:transparent; }
+  .card { border:1px solid var(--line); border-radius:14px; padding:18px 20px; background:rgba(42,120,214,.06); }
+  .label { color:var(--muted); font-size:13px; margin-bottom:6px; }
+  .question { font-size:21px; line-height:1.45; min-height:60px; }
+  .row { display:flex; align-items:center; gap:12px; margin-top:14px; flex-wrap:wrap; }
+  .status { font-size:15px; font-weight:600; }
+  .dot { width:12px; height:12px; border-radius:50%; background:#a3a29b; display:inline-block; }
+  .dot.speak { background:var(--blue); animation:pulse 1s infinite; }
+  .dot.rec { background:#d03b3b; animation:pulse 1s infinite; }
+  .dot.think { background:#eda100; animation:pulse 1s infinite; }
+  @keyframes pulse { 0%{opacity:1} 50%{opacity:.35} 100%{opacity:1} }
+  .meter { width:180px; height:8px; background:rgba(128,128,128,.2); border-radius:4px; overflow:hidden; }
+  .meter > div { height:100%; width:0%; background:var(--blue); transition:width .08s; }
+  button { font:inherit; padding:7px 14px; border-radius:8px; border:1px solid var(--line); background:white; cursor:pointer; }
+  button.primary { background:var(--blue); color:white; border-color:var(--blue); font-size:17px; padding:10px 22px; }
+  button:disabled { opacity:.45; cursor:default; }
+  .live { color:var(--muted); font-size:14px; margin-top:10px; min-height:20px; font-style:italic; }
+  .timer { font-variant-numeric:tabular-nums; color:var(--muted); }
+  .err { color:#b42318; margin-top:10px; font-size:14px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="label" id="label">PrepTalk interview</div>
+  <div class="question" id="question">Press Start when you are ready. The interviewer will speak each question, then listen to your answer.</div>
+  <div class="row">
+    <span class="dot" id="dot"></span><span class="status" id="status">Ready</span>
+    <div class="meter"><div id="level"></div></div><span class="timer" id="timer"></span>
+  </div>
+  <div class="row" id="controls">
+    <button class="primary" id="start">▶ Start interview</button>
+    <button id="done" disabled>I'm done answering</button>
+    <button id="repeat" disabled>Repeat question</button>
+    <button id="skip" disabled>Skip</button>
+  </div>
+  <div class="live" id="live"></div>
+  <div class="err" id="err"></div>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+function send(type, extra) { window.parent.postMessage(Object.assign({isStreamlitMessage: true, type}, extra || {}), "*"); }
+function setValue(v) { send("streamlit:setComponentValue", {value: v, dataType: "json"}); }
+function setHeight() { send("streamlit:setFrameHeight", {height: document.body.scrollHeight + 8}); }
+
+let args = null, turn = null, unlocked = false;
+let stream = null, ctx = null, analyser = null, recorder = null, chunks = [], timerId = null;
+let audioEl = null, recognition = null, liveText = "", recState = null;
+
+function status(text, kind) { $("status").textContent = text; $("dot").className = "dot " + (kind || ""); setHeight(); }
+function buttons(rec) { $("done").disabled = !rec; $("repeat").disabled = !rec; $("skip").disabled = !rec; }
+
+async function initMic() {
+  if (stream) return true;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true, noiseSuppression: true, autoGainControl: true}});
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const src = ctx.createMediaStreamSource(stream);
+    analyser = ctx.createAnalyser(); analyser.fftSize = 1024; src.connect(analyser);
+    return true;
+  } catch (e) {
+    $("err").textContent = "Microphone not available (" + e.name + "). Allow microphone access in the browser, or switch to step-by-step mode.";
+    status("Microphone blocked", ""); setHeight(); return false;
+  }
+}
+
+function playClip(b64, mime) {
+  return new Promise((resolve) => {
+    if (!b64) { resolve(false); return; }
+    if (audioEl) { audioEl.pause(); }
+    audioEl = new Audio("data:" + (mime || "audio/mpeg") + ";base64," + b64);
+    audioEl.onended = () => resolve(true);
+    audioEl.onerror = () => resolve(false);
+    audioEl.play().catch(() => resolve(false));
+  });
+}
+
+function rms() {
+  const buf = new Float32Array(analyser.fftSize);
+  analyser.getFloatTimeDomainData(buf);
+  let s = 0; for (let i = 0; i < buf.length; i++) s += buf[i] * buf[i];
+  return Math.sqrt(s / buf.length);
+}
+
+function startRecognition() {
+  liveText = ""; $("live").textContent = "";
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!args.browser_stt || !SR) return;
+  try {
+    recognition = new SR(); recognition.continuous = true; recognition.interimResults = true;
+    recognition.lang = args.speech_lang || "en-PK";
+    let finalText = "";
+    recognition.onresult = (ev) => {
+      let interim = "";
+      for (let i = ev.resultIndex; i < ev.results.length; i++) {
+        if (ev.results[i].isFinal) finalText += ev.results[i][0].transcript + " ";
+        else interim += ev.results[i][0].transcript;
+      }
+      liveText = (finalText + interim).trim(); $("live").textContent = liveText; setHeight();
+    };
+    recognition.onerror = (e) => { if (e.error === "language-not-supported" && recognition.lang !== "en-US") { recognition.lang = "en-US"; } };
+    recognition.onend = () => { if (recState && recState.active) { try { recognition.start(); } catch (e) {} } };
+    recognition.start();
+  } catch (e) { recognition = null; }
+}
+
+function stopRecognition() { if (recognition) { try { recognition.stop(); } catch (e) {} } }
+
+function startRecording() {
+  chunks = [];
+  const types = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg"];
+  const mimeType = types.find((t) => window.MediaRecorder && MediaRecorder.isTypeSupported(t)) || "";
+  recorder = new MediaRecorder(stream, mimeType ? {mimeType} : undefined);
+  recorder.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+  recorder.start(250);
+  const t0 = performance.now();
+  recState = {active: true, t0, noise: [], speaking: false, lastVoice: t0, speechMs: 0, last: t0, firstVoice: null};
+  status("Listening… answer now, then pause when you're finished", "rec"); buttons(true);
+  startRecognition();
+  timerId = setInterval(() => {
+    const now = performance.now(), dt = now - recState.last; recState.last = now;
+    const level = rms();
+    $("level").style.width = Math.min(100, level * 900) + "%";
+    $("timer").textContent = Math.floor((now - t0) / 1000) + " s";
+    if (now - t0 < 400) { recState.noise.push(level); return; }               // calibrate background noise
+    // Cap the floor: if the candidate was already talking during calibration, speech must not count as "noise".
+    const floor = Math.min(recState.noise.length ? recState.noise.reduce((a, b) => a + b) / recState.noise.length : 0.005, 0.02);
+    const threshold = Math.max(floor * 2.5, args.min_level || 0.012);
+    if (level > threshold) {
+      if (!recState.speaking) recState.firstVoice = now - t0;
+      recState.speaking = true; recState.lastVoice = now; recState.speechMs += dt;
+    }
+    const silentFor = now - recState.lastVoice;
+    if (recState.speaking && recState.speechMs > 700 && silentFor > args.silence_ms) finish("silence");
+    else if (!recState.speaking && now - t0 > args.no_speech_ms) finish("no_speech");
+    else if (now - t0 > args.max_ms) finish("max_time");
+  }, 50);
+}
+
+function abortRecording() {
+  // A new turn arrived while recording (e.g. "End interview now"): drop this recording without sending it.
+  if (!recState || !recState.active) return;
+  recState.active = false; clearInterval(timerId); buttons(false); stopRecognition();
+  recorder.onstop = null; try { recorder.stop(); } catch (e) {}
+}
+
+function finish(reason) {
+  if (!recState || !recState.active) return;
+  recState.active = false; clearInterval(timerId); buttons(false); stopRecognition();
+  $("level").style.width = "0%";
+  const meta = {duration_ms: Math.round(performance.now() - recState.t0), speech_ms: Math.round(recState.speechMs),
+                first_voice_ms: recState.firstVoice ? Math.round(recState.firstVoice) : null};
+  if (reason === "repeat") {
+    recorder.onstop = () => { askQuestion(); }; recorder.stop(); return;
+  }
+  status("Thinking…", "think");
+  playClip(args.ack_b64, args.ack_mime);                      // no dead air while the server transcribes
+  recorder.onstop = () => {
+    const blob = new Blob(chunks, {type: recorder.mimeType || "audio/webm"});
+    const fr = new FileReader();
+    fr.onloadend = () => {
+      const b64 = String(fr.result).split(",")[1] || "";
+      setValue(Object.assign({turn_id: turn, event: "answer", reason, audio_b64: reason === "skip" ? "" : b64,
+                              mime: blob.type, browser_transcript: liveText}, meta));
+    };
+    fr.readAsDataURL(blob);
+  };
+  recorder.stop();
+}
+
+async function askQuestion() {
+  $("question").textContent = args.question_text; $("label").textContent = args.label || "";
+  $("err").textContent = ""; $("live").textContent = ""; $("timer").textContent = "";
+  status("Interviewer speaking…", "speak"); buttons(false);
+  const played = await playClip(args.audio_b64, args.mime);
+  if (!played) { await new Promise((r) => setTimeout(r, Math.min(6000, 1200 + 45 * args.question_text.length))); }
+  if (args.phase === "closing") { status("Interview finished", ""); setValue({turn_id: turn, event: "finished"}); return; }
+  startRecording();
+}
+
+async function begin() {
+  $("start").style.display = "none";
+  if (!(await initMic())) { $("start").style.display = ""; return; }
+  if (ctx && ctx.state === "suspended") await ctx.resume();
+  unlocked = true;
+  askQuestion();
+}
+
+$("start").onclick = begin;
+$("done").onclick = () => finish("manual");
+$("repeat").onclick = () => finish("repeat");
+$("skip").onclick = () => finish("skip");
+
+window.addEventListener("message", (ev) => {
+  if (!ev.data || ev.data.type !== "streamlit:render") return;
+  args = ev.data.args;
+  if (args.turn_id === turn) { setHeight(); return; }            // same turn re-rendered: keep going
+  turn = args.turn_id;
+  abortRecording();
+  if (!unlocked) {                                                 // first turn: wait for the Start click (browser audio rules)
+    $("question").textContent = args.intro_text || $("question").textContent; $("label").textContent = args.label || "";
+    setHeight(); return;
+  }
+  askQuestion();
+});
+send("streamlit:componentReady", {apiVersion: 1});
+setHeight();
+</script>
+</body>
+</html>

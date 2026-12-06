@@ -1,0 +1,82 @@
+{
+ "task": "question text -> Easy | Medium | Hard",
+ "datasets": [
+  "AskedBefore (HF adithegod, CC-BY-4.0)",
+  "juasdexter (HF, Apache-2.0)",
+  "Kaggle Software Engineering Interview Questions"
+ ],
+ "n": 2104,
+ "label_distribution": {
+  "Medium": 1122,
+  "Easy": 617,
+  "Hard": 365
+ },
+ "by_source": {
+  "AskedBefore": 1490,
+  "juasdexter": 440,
+  "Kaggle SE": 174
+ },
+ "candidates": [
+  {
+   "model": "Majority-class baseline",
+   "input": "text",
+   "cv_accuracy": 0.5333,
+   "cv_macro_f1": 0.2319,
+   "leave_one_source_out_macro_f1": {
+    "AskedBefore": 0.2429,
+    "juasdexter": 0.1905,
+    "Kaggle SE": 0.2306
+   },
+   "loso_mean": 0.2213
+  },
+  {
+   "model": "Length-only logistic regression",
+   "input": "text",
+   "cv_accuracy": 0.4211,
+   "cv_macro_f1": 0.4168,
+   "leave_one_source_out_macro_f1": {
+    "AskedBefore": 0.2562,
+    "juasdexter": 0.1559,
+    "Kaggle SE": 0.3589
+   },
+   "loso_mean": 0.257
+  },
+  {
+   "model": "TF-IDF + Logistic Regression",
+   "input": "text",
+   "cv_accuracy": 0.6336,
+   "cv_macro_f1": 0.6088,
+   "leave_one_source_out_macro_f1": {
+    "AskedBefore": 0.3794,
+    "juasdexter": 0.2163,
+    "Kaggle SE": 0.3893
+   },
+   "loso_mean": 0.3283
+  },
+  {
+   "model": "TF-IDF + Linear SVM",
+   "input": "text",
+   "cv_accuracy": 0.6393,
+   "cv_macro_f1": 0.6061,
+   "leave_one_source_out_macro_f1": {
+    "AskedBefore": 0.3927,
+    "juasdexter": 0.2219,
+    "Kaggle SE": 0.3617
+   },
+   "loso_mean": 0.3254
+  },
+  {
+   "model": "Sentence-BERT + Logistic Regression",
+   "input": "sbert",
+   "cv_accuracy": 0.5689,
+   "cv_macro_f1": 0.5586,
+   "leave_one_source_out_macro_f1": {
+    "AskedBefore": 0.2773,
+    "juasdexter": 0.2834,
+    "Kaggle SE": 0.3979
+   },
+   "loso_mean": 0.3195
+  }
+ ],
+ "selected_model": "TF-IDF + Logistic Regression"
+}

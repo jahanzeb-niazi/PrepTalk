@@ -1,0 +1,114 @@
+[
+ {
+  "job_id": "sample-1",
+  "title": "Junior Python Developer",
+  "company": "Brightloop Software",
+  "location": "Remote",
+  "experience_level": "Entry level",
+  "description": "We are looking for a junior Python developer to build and maintain backend services. You will write REST APIs with Django or FastAPI, work with PostgreSQL, write unit tests, and collaborate through Git in an Agile team. Knowledge of data structures, algorithms, OOP and Docker is expected. Good communication and problem solving skills are essential."
+ },
+ {
+  "job_id": "sample-2",
+  "title": "Machine Learning Engineer (Graduate)",
+  "company": "Novalytics",
+  "location": "Lahore, PK",
+  "experience_level": "Entry level",
+  "description": "Join our applied AI team to train, evaluate and deploy machine learning models. Requirements: strong Python, scikit-learn, PyTorch or TensorFlow, NLP or computer vision project experience, SQL, and an understanding of statistics. Experience with Hugging Face Transformers, LLM applications, RAG, Docker and AWS is a plus. You will communicate results to non-technical stakeholders."
+ },
+ {
+  "job_id": "sample-3",
+  "title": "Frontend Developer (React)",
+  "company": "Pixelnest",
+  "location": "Karachi, PK",
+  "experience_level": "Entry level",
+  "description": "Build responsive user interfaces with React, TypeScript, HTML and CSS. You will consume REST API and GraphQL endpoints, write unit testing suites, optimise performance and work with designers in Figma. Familiarity with Next.js, Tailwind, Git and CI/CD is preferred."
+ },
+ {
+  "job_id": "sample-4",
+  "title": "Data Analyst",
+  "company": "Meridian Retail Group",
+  "location": "Dubai, UAE",
+  "experience_level": "Associate",
+  "description": "Analyse sales and customer data to support business decisions. Must have SQL, Excel, Power BI or Tableau, and Python with Pandas. You will build dashboards, perform data analysis and statistics, design ETL pipelines and present insights. Strong communication and presentation skills required."
+ },
+ {
+  "job_id": "sample-5",
+  "title": "Full Stack Developer (MERN)",
+  "company": "Stackforge Labs",
+  "location": "Islamabad, PK",
+  "experience_level": "Mid-Senior level",
+  "description": "Design and ship features across a Node.js and Express backend with MongoDB and a React frontend. Requires JavaScript, TypeScript, REST API design, Docker, AWS, CI/CD, system design basics and Git. Experience with microservices and Redis is a plus."
+ },
+ {
+  "job_id": "sample-6",
+  "title": "DevOps Engineer",
+  "company": "Cloudharbor",
+  "location": "Remote",
+  "experience_level": "Associate",
+  "description": "Automate infrastructure and deployments. Skills: Linux, Docker, Kubernetes, Terraform, AWS or Azure, CI/CD with Jenkins or GitHub Actions, Bash and Python scripting, monitoring, and computer networks fundamentals."
+ },
+ {
+  "job_id": "sample-7",
+  "title": "Android Developer",
+  "company": "Appcrafters",
+  "location": "Lahore, PK",
+  "experience_level": "Entry level",
+  "description": "Develop Android apps in Kotlin and Java. You should know OOP, design patterns, REST API integration, Firebase, SQLite, Git and unit testing. Flutter experience is a bonus."
+ },
+ {
+  "job_id": "sample-8",
+  "title": "Software Engineer Intern",
+  "company": "Quantedge Systems",
+  "location": "Remote",
+  "experience_level": "Internship",
+  "description": "Internship for final-year students and fresh graduates. You will fix bugs, write tests and implement small features in Java or C++. We expect solid data structures, algorithms, OOP, DBMS, operating systems knowledge, plus Git and SQL. Curiosity, teamwork and communication matter more than experience."
+ },
+ {
+  "job_id": "sample-9",
+  "title": "QA Automation Engineer",
+  "company": "Veritest",
+  "location": "Karachi, PK",
+  "experience_level": "Associate",
+  "description": "Design and automate test suites for web applications. Requires software testing fundamentals, Python or Java, unit testing, REST API testing, SQL, CI/CD, Git and Agile experience. Attention to detail and clear bug reporting are essential."
+ },
+ {
+  "job_id": "sample-10",
+  "title": "Data Engineer",
+  "company": "Streamgrid",
+  "location": "Remote",
+  "experience_level": "Mid-Senior level",
+  "description": "Build reliable data pipelines. Requirements: Python, SQL, Spark, Airflow, ETL design, AWS, Snowflake or BigQuery, Docker, and data modelling. Knowledge of distributed systems and Kafka-style streaming is valued."
+ },
+ {
+  "job_id": "sample-11",
+  "title": "Digital Marketing Executive",
+  "company": "Orbit Media",
+  "location": "Lahore, PK",
+  "experience_level": "Entry level",
+  "description": "Plan and run campaigns across social and search. Skills: marketing, SEO, content writing, Google Analytics, Canva, Excel, communication and presentation. You will report on campaign performance and coordinate with sales."
+ },
+ {
+  "job_id": "sample-12",
+  "title": "Business Analyst",
+  "company": "Finverse Solutions",
+  "location": "Dubai, UAE",
+  "experience_level": "Associate",
+  "description": "Gather requirements, document processes and translate business needs for engineering teams. Requires SQL, Excel, data analysis, project management, Agile and Scrum, communication, presentation and problem solving."
+ },
+ {
+  "job_id": "sample-13",
+  "title": "HR Coordinator",
+  "company": "PeopleFirst Consulting",
+  "location": "Islamabad, PK",
+  "experience_level": "Entry level",
+  "description": "Support recruitment, onboarding and employee records. Skills: recruitment, communication, Excel, time management, teamwork and negotiation. Knowledge of HR information systems is a plus."
+ },
+ {
+  "job_id": "sample-14",
+  "title": "Cybersecurity Analyst (Junior)",
+  "company": "Sentinel Byte",
+  "location": "Remote",
+  "experience_level": "Entry level",
+  "description": "Monitor alerts, investigate incidents and help harden systems. Requires computer networks, Linux, cybersecurity fundamentals, cryptography basics, Python or Bash scripting and clear written communication."
+ }
+]

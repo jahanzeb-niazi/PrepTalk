@@ -1,0 +1,27 @@
+{
+ "test_set": "6 technical answers x 2 Pakistani voices (Edge-TTS ur-PK Asad, Uzma), +8% rate, 18 dB SNR noise",
+ "context": "question + CV and job skills (what the app knows)",
+ "results": [
+  {
+   "setting": "base.en, greedy, no context (previous hands-free)",
+   "wer": 0.1889,
+   "seconds_per_audio_second": 0.081
+  },
+  {
+   "setting": "base.en, greedy + context prompt (new quick pass)",
+   "wer": 0.175,
+   "seconds_per_audio_second": 0.077
+  },
+  {
+   "setting": "small.en, beam 5 + context + hotwords (new accurate pass, default)",
+   "wer": 0.1139,
+   "seconds_per_audio_second": 0.29
+  },
+  {
+   "setting": "large-v3-turbo, beam 5 + context + hotwords (most accurate option)",
+   "wer": 0.0944,
+   "seconds_per_audio_second": 0.427
+  }
+ ],
+ "note": "Hardware: 4 CPU cores, int8. Synthetic voices are cleaner than real microphones; real-world error rates will be higher."
+}
